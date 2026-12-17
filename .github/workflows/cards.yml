@@ -22,19 +22,18 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          from urllib.request import urlopen
+          from subprocess import run
           from xml.etree import ElementTree
 
           sources = {
-              "stats": "https://github-readme-stats.vercel.app/api?username=Atlas436&show_icons=true&hide_rank=true&bg_color=00000000&title_color=D8C7FF&text_color=FFFFFF&icon_color=F7BED8&border_color=B48C4D&hide_border=true",
-              "languages": "https://github-readme-stats.vercel.app/api/top-langs/?username=Atlas436&layout=compact&bg_color=00000000&title_color=D8C7FF&text_color=FFFFFF&icon_color=F7BED8&border_color=B48C4D&hide_border=true",
-              "streak": "https://streak-stats.demolab.com/?user=Atlas436&background=00000000&border=B48C4D&stroke=514371&ring=C5AFF4&fire=F7BED8&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=D8C7FF&sideLabels=D8C7FF&dates=BDB0D3&hide_border=true",
+              "stats": "https://github-readme-stats.vercel.app/api?username=Atlas436&show_icons=true&hide_rank=true&bg_color=201832&title_color=D8C7FF&text_color=FFFFFF&icon_color=F7BED8&border_color=B48C4D",
+              "languages": "https://github-readme-stats.vercel.app/api/top-langs/?username=Atlas436&layout=compact&bg_color=201832&title_color=D8C7FF&text_color=FFFFFF&icon_color=F7BED8&border_color=B48C4D",
+              "streak": "https://streak-stats.demolab.com/?user=Atlas436&background=201832&border=B48C4D&stroke=514371&ring=C5AFF4&fire=F7BED8&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=D8C7FF&sideLabels=D8C7FF&dates=BDB0D3",
           }
           output = Path("dist")
           output.mkdir()
           for name, url in sources.items():
-              with urlopen(url, timeout=25) as response:
-                  source = response.read().decode().strip()
+              source = run(["curl", "--fail", "--silent", "--show-error", "--location", "--retry", "2", "--max-time", "25", url], check=True, capture_output=True, text=True).stdout.strip()
               root = ElementTree.fromstring(source)
               if root.tag != "{http://www.w3.org/2000/svg}svg" or re.search(
                   r"something went wrong|could not fetch|maximum retries|no languages data",
@@ -45,7 +44,8 @@ jobs:
               if opening is None:
                   raise ValueError(f"SVG inesperado para {name}")
               tag = re.sub(r"\s(?:width|height|x|y)=(['\"]).*?\1", "", opening.group())
-              nested = tag[:-1] + ' x="12" y="8" width="296" height="184">' + source[opening.end():]
+              body = re.sub(r"<rect\\b[^>]*(?:data-testid=\"card-bg\"|fill=['\"]#201832['\"])[^>]*>(?:</rect>)?", "", source[opening.end():], flags=re.IGNORECASE)
+              nested = tag[:-1] + ' x="12" y="8" width="296" height="184">' + body
               card = (
                   '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">'
                   '<rect x=".5" y=".5" width="319" height="199" rx="5" fill="#201832" stroke="#B48C4D"/>'
