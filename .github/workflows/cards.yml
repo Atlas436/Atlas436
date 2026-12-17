@@ -44,7 +44,7 @@ jobs:
               if opening is None:
                   raise ValueError(f"SVG inesperado para {name}")
               tag = re.sub(r"\s(?:width|height|x|y)=(['\"]).*?\1", "", opening.group())
-              body = re.sub(r"<rect\\b[^>]*(?:data-testid=\"card-bg\"|fill=['\"]#201832['\"])[^>]*>(?:</rect>)?", "", source[opening.end():], flags=re.IGNORECASE)
+              body = re.sub(r"<rect\b[^>]*(?:data-testid=\"card-bg\"|fill=['\"]#201832['\"])[^>]*>(?:</rect>)?", "", source[opening.end():], flags=re.IGNORECASE)
               nested = tag[:-1] + ' x="12" y="8" width="296" height="184">' + body
               card = (
                   '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">'
