@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="336" viewBox="0 0 800 336">
+<defs><linearGradient id="green" x2="0" y2="1"><stop stop-color="#D8DDB4"/><stop offset="1" stop-color="#BFC894"/></linearGradient><g id="corner" fill="none" stroke="#987338" stroke-width="2.2" stroke-linecap="round"><path d="M28 106C24 77 45 62 61 72C80 85 53 104 46 89C42 79 54 78 56 83M28 106C41 72 58 58 94 48C115 42 127 25 111 20C95 15 89 32 101 35M28 106C12 124 22 143 34 135C43 129 31 121 27 128M94 48C72 50 77 25 90 29"/><path fill="#987338" d="M31 61Q24 45 28 31Q45 41 31 61ZM64 38Q47 41 43 29Q56 22 64 38ZM33 109Q47 97 52 111Q43 120 33 109Z"/></g></defs>
+<rect width="800" height="336" rx="19" fill="url(#green)"/>
+<rect x="9" y="9" width="782" height="318" rx="13" fill="none" stroke="#987338" stroke-width="2"/>
+<rect x="15" y="15" width="770" height="306" rx="10" fill="none" stroke="#A68148"/>
+<use href="#corner"/><use href="#corner" transform="translate(800 0) scale(-1 1)"/><use href="#corner" transform="translate(0 336) scale(1 -1)"/><use href="#corner" transform="translate(800 336) scale(-1 -1)"/>
+<text x="400" y="107" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="65" fill="#171714">Atlas436</text>
+<path fill="#BCA5D9" d="M364 126h7v-7h7v7h7v7h-7v7h-7v-7h-7z M415 126h7v-7h7v7h7v7h-7v7h-7v-7h-7z"/><path fill="#F8BED1" d="M390 124h6v-6h8v6h6v8h-6v6h-8v-6h-6z"/>
+<rect x="101" y="158" width="598" height="112" rx="7" fill="#171714" stroke="#987338" stroke-width="2"/>
+<g font-family="Courier New, Liberation Mono, monospace" font-size="22" fill="#fff"><text x="124" y="203">atlas@github:~$ ls projetos/</text><text x="124" y="239">PixelIO  CatPlay-HTML  notion-ponto-app</text></g>
+<rect x="490" y="186" width="10" height="18" fill="#F8BED1"/>
+</svg>
