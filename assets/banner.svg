@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" width="840" height="310" role="img" aria-label="Atlas — Where creativity meets technology">
+<style>@media (prefers-reduced-motion: no-preference){.blink{animation:blink 2.8s steps(1) infinite}@keyframes blink{50%{opacity:.22}}}</style>
+<rect width="840" height="310" rx="14" fill="#161322"/>
+<rect x="8" y="8" width="824" height="294" rx="9" fill="#bac592" stroke="#97763e" stroke-width="3"/>
+<rect x="24" y="24" width="792" height="262" rx="5" fill="#201832" stroke="#b48c4d" stroke-width="2"/>
+<path fill="#352550" d="M26 27h788v32H26z"/>
+<path fill="#c5aff4" d="M42 36h12v12H42z"/><path fill="#f7bed8" d="M58 36h12v12H58z"/>
+<text x="83" y="47" fill="#fff" font-family="Courier New, monospace" font-size="15">atlas@github</text>
+<path d="M776 44h8m8-7h10v10h-10z" fill="none" stroke="#d8c7ff" stroke-width="2"/>
+<rect x="58" y="66" width="5" height="5" fill="#c5aff4" opacity="0.85"/><rect x="195" y="113" width="3" height="3" fill="#91a7ef" opacity="0.55"/><rect x="332" y="160" width="3" height="3" fill="#f7bed8" opacity="0.85"/><rect x="469" y="85" width="3" height="3" fill="#c5aff4" opacity="0.55"/><rect x="606" y="132" width="5" height="5" fill="#91a7ef" opacity="0.85"/><rect x="743" y="179" width="3" height="3" fill="#f7bed8" opacity="0.55"/><rect x="172" y="104" width="3" height="3" fill="#c5aff4" opacity="0.85"/><rect x="309" y="151" width="3" height="3" fill="#91a7ef" opacity="0.55"/><rect x="446" y="76" width="5" height="5" fill="#f7bed8" opacity="0.85"/><rect x="583" y="123" width="3" height="3" fill="#c5aff4" opacity="0.55"/><rect x="720" y="170" width="3" height="3" fill="#91a7ef" opacity="0.85"/><rect x="149" y="95" width="3" height="3" fill="#f7bed8" opacity="0.55"/><rect x="286" y="142" width="5" height="5" fill="#c5aff4" opacity="0.85"/><rect x="423" y="67" width="3" height="3" fill="#91a7ef" opacity="0.55"/><rect x="560" y="114" width="3" height="3" fill="#f7bed8" opacity="0.85"/><rect x="697" y="161" width="3" height="3" fill="#c5aff4" opacity="0.55"/><rect x="126" y="86" width="5" height="5" fill="#91a7ef" opacity="0.85"/><rect x="263" y="133" width="3" height="3" fill="#f7bed8" opacity="0.55"/><rect x="400" y="180" width="3" height="3" fill="#c5aff4" opacity="0.85"/><rect x="537" y="105" width="3" height="3" fill="#91a7ef" opacity="0.55"/><rect x="674" y="152" width="5" height="5" fill="#f7bed8" opacity="0.85"/><rect x="103" y="77" width="3" height="3" fill="#c5aff4" opacity="0.55"/><rect x="240" y="124" width="3" height="3" fill="#91a7ef" opacity="0.85"/><rect x="377" y="171" width="3" height="3" fill="#f7bed8" opacity="0.55"/><rect x="514" y="96" width="5" height="5" fill="#c5aff4" opacity="0.85"/><rect x="651" y="143" width="3" height="3" fill="#91a7ef" opacity="0.55"/><rect x="80" y="68" width="3" height="3" fill="#f7bed8" opacity="0.85"/><rect x="217" y="115" width="3" height="3" fill="#c5aff4" opacity="0.55"/><rect x="354" y="162" width="5" height="5" fill="#91a7ef" opacity="0.85"/>
+<path fill="#29214a" d="M26 232h38v-16h32v-16h32v-20h32v-12h32v-12h32v20h32v20h32v28h32v10h32v50H26z"/>
+<path fill="#343064" d="M540 283v-58h32v-17h32v-22h32v-13h32v-20h32v-12h32v18h32v22h32v16h18v86z"/>
+<path fill="#232344" d="M26 251h58v-11h48v10h40v-11h48v14h50v12h49v-8h44v-9h61v12h55v-10h48v6h57v-15h48v-12h42v12h54v-8h86v51H26z"/>
+<path d="M36 95V73h22m-15 17V80h10m751 15V73h-22m15 17V80h-10M36 249v25h22m746-25v25h-22" fill="none" stroke="#b48c4d" stroke-width="2"/>
+<text x="420" y="162" fill="#fff" font-family="Times New Roman, serif" font-size="86" text-anchor="middle">Atlas</text>
+<rect x="159" y="182" width="522" height="48" rx="4" fill="#171322" stroke="#63518d"/>
+<text x="420" y="213" fill="#fff" font-family="Courier New, monospace" font-size="23" text-anchor="middle">Where creativity meets technology</text>
+<rect class="blink" x="661" y="198" width="7" height="16" fill="#f7bed8"/>
+</svg>
