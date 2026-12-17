@@ -33,9 +33,9 @@ Controle de ponto com visual lo-fi inspirado no Notion, registro de tarefas e c�
 <h2 align="center" id="atividade">Atividade no GitHub</h2>
 
 <p align="center">
-  <a href="https://github.com/Atlas436"><img width="235" alt="Estatísticas públicas do perfil Atlas436" src="https://github-readme-stats.vercel.app/api?username=Atlas436&amp;show_icons=true&amp;hide_rank=true&amp;bg_color=201832&amp;title_color=D8C7FF&amp;text_color=FFFFFF&amp;icon_color=F7BED8&amp;border_color=B48C4D"></a>
-  <a href="https://github.com/Atlas436?tab=repositories"><img width="235" alt="Linguagens mais presentes nos repositórios públicos" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Atlas436&amp;layout=compact&amp;bg_color=201832&amp;title_color=D8C7FF&amp;text_color=FFFFFF&amp;icon_color=F7BED8&amp;border_color=B48C4D"></a>
-  <a href="https://github.com/Atlas436"><img width="235" alt="Contribuições e sequência de atividade" src="https://streak-stats.demolab.com/?user=Atlas436&amp;background=201832&amp;border=B48C4D&amp;stroke=514371&amp;ring=C5AFF4&amp;fire=F7BED8&amp;currStreakNum=FFFFFF&amp;sideNums=FFFFFF&amp;currStreakLabel=D8C7FF&amp;sideLabels=D8C7FF&amp;dates=BDB0D3"></a>
+  <a href="https://github.com/Atlas436"><img width="235" alt="Estatísticas públicas do perfil Atlas436" src="https://raw.githubusercontent.com/Atlas436/Atlas436/cards-output/stats.svg"></a>
+  <a href="https://github.com/Atlas436?tab=repositories"><img width="235" alt="Linguagens mais presentes nos repositórios públicos" src="https://raw.githubusercontent.com/Atlas436/Atlas436/cards-output/languages.svg"></a>
+  <a href="https://github.com/Atlas436"><img width="235" alt="Contribuições e sequência de atividade" src="https://raw.githubusercontent.com/Atlas436/Atlas436/cards-output/streak.svg"></a>
 </p>
 
 <p align="center">
