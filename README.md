@@ -1,9 +1,4 @@
-# Atlas436
-
-```text
-atlas@github:~$ ls projetos/
-PixelIO  CatPlay-HTML  notion-ponto-app
-```
+![Atlas436 — terminal com o comando ls projetos/: PixelIO, CatPlay-HTML e notion-ponto-app](./terminal.svg)
 
 ## Projetos em destaque
 
