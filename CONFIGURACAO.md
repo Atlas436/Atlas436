@@ -2,7 +2,7 @@
 
 ## Visual
 
-O perfil usa `README.md` na branch `main` do repositório público `Atlas436/Atlas436`. Edite `assets/banner.svg` e `assets/footer.svg` para ajustar arte e paleta. O cursor do banner respeita a preferência por movimento reduzido nos renderizadores compatíveis. Os cards ficam empilhados para acomodar telas estreitas.
+O perfil usa `README.md` na branch `main` do repositório público `Atlas436/Atlas436`. Edite `assets/banner.svg` e `assets/footer.svg` para ajustar arte e paleta. O cursor do banner respeita a preferência por movimento reduzido nos renderizadores compatíveis. Os três cartões de atividade ficam centralizados em uma linha quando há espaço. Em telas estreitas, podem quebrar para a linha seguinte.
 
 ## Dados e imagens
 
