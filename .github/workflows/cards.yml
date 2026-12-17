@@ -1,0 +1,63 @@
+name: Cartões de atividade
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cards.yml']
+  schedule:
+    - cron: '47 3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: profile-activity-cards
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Gerar cartões com dimensões iguais
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          from urllib.request import urlopen
+          from xml.etree import ElementTree
+
+          sources = {
+              "stats": "https://github-readme-stats.vercel.app/api?username=Atlas436&show_icons=true&hide_rank=true&bg_color=00000000&title_color=D8C7FF&text_color=FFFFFF&icon_color=F7BED8&border_color=B48C4D&hide_border=true",
+              "languages": "https://github-readme-stats.vercel.app/api/top-langs/?username=Atlas436&layout=compact&bg_color=00000000&title_color=D8C7FF&text_color=FFFFFF&icon_color=F7BED8&border_color=B48C4D&hide_border=true",
+              "streak": "https://streak-stats.demolab.com/?user=Atlas436&background=00000000&border=B48C4D&stroke=514371&ring=C5AFF4&fire=F7BED8&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=D8C7FF&sideLabels=D8C7FF&dates=BDB0D3&hide_border=true",
+          }
+          output = Path("dist")
+          output.mkdir()
+          for name, url in sources.items():
+              with urlopen(url, timeout=25) as response:
+                  source = response.read().decode().strip()
+              root = ElementTree.fromstring(source)
+              if root.tag != "{http://www.w3.org/2000/svg}svg" or re.search(
+                  r"something went wrong|could not fetch|maximum retries|no languages data",
+                  source, re.IGNORECASE
+              ):
+                  raise ValueError(f"Dados indisponíveis para {name}")
+              opening = re.match(r"<svg\b[^>]*>", source)
+              if opening is None:
+                  raise ValueError(f"SVG inesperado para {name}")
+              tag = re.sub(r"\s(?:width|height|x|y)=(['\"]).*?\1", "", opening.group())
+              nested = tag[:-1] + ' x="12" y="8" width="296" height="184">' + source[opening.end():]
+              card = (
+                  '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">'
+                  '<rect x=".5" y=".5" width="319" height="199" rx="5" fill="#201832" stroke="#B48C4D"/>'
+                  + nested + '</svg>'
+              )
+              ElementTree.fromstring(card)
+              (output / f"{name}.svg").write_text(card, encoding="utf-8")
+          PY
+      - name: Publicar cartões
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: cards-output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
