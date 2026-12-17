@@ -1,0 +1,33 @@
+name: Cobra de contribuições
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/snake.yml']
+  schedule:
+    - cron: '24 3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: contribution-snake
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Gerar SVG a partir das contribuições
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: Atlas436
+          outputs: |
+            dist/snake.svg?color_snake=%23f7bed8&color_dots=%23231b38,%233a3261,%23534b91,%23889ce3,%23c5aff4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publicar SVG na branch output
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
