@@ -16,13 +16,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Recuperar últimos cartões válidos
+        uses: actions/checkout@v4
+        with:
+          ref: cards-output
+          path: previous-cards
+          persist-credentials: false
       - name: Gerar cartões com dimensões iguais
         shell: bash
         run: |
           python3 - <<'PY'
           import re
           from pathlib import Path
-          from subprocess import run
+          from subprocess import run, CalledProcessError
           from xml.etree import ElementTree
 
           sources = {
@@ -33,26 +39,41 @@ jobs:
           output = Path("dist")
           output.mkdir()
           for name, url in sources.items():
-              source = run(["curl", "--fail", "--silent", "--show-error", "--location", "--retry", "2", "--max-time", "25", url], check=True, capture_output=True, text=True).stdout.strip()
-              root = ElementTree.fromstring(source)
-              if root.tag != "{http://www.w3.org/2000/svg}svg" or re.search(
-                  r"something went wrong|could not fetch|maximum retries|no languages data",
-                  source, re.IGNORECASE
-              ):
-                  raise ValueError(f"Dados indisponíveis para {name}")
-              opening = re.match(r"<svg\b[^>]*>", source)
-              if opening is None:
-                  raise ValueError(f"SVG inesperado para {name}")
-              tag = re.sub(r"\s(?:width|height|x|y)=(['\"]).*?\1", "", opening.group())
-              body = re.sub(r"<rect\b[^>]*(?:data-testid=\"card-bg\"|fill=['\"]#201832['\"])[^>]*>(?:</rect>)?", "", source[opening.end():], flags=re.IGNORECASE)
-              nested = tag[:-1] + ' x="12" y="8" width="296" height="184">' + body
-              card = (
-                  '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">'
-                  '<rect x=".5" y=".5" width="319" height="199" rx="5" fill="#201832" stroke="#B48C4D"/>'
-                  + nested + '</svg>'
-              )
-              ElementTree.fromstring(card)
-              (output / f"{name}.svg").write_text(card, encoding="utf-8")
+              try:
+                  source = run(["curl", "--fail", "--silent", "--show-error", "--location", "--retry", "2", "--retry-all-errors", "--retry-max-time", "45", "--max-time", "15", url], check=True, capture_output=True, text=True).stdout.strip()
+                  root = ElementTree.fromstring(source)
+                  if root.tag != "{http://www.w3.org/2000/svg}svg" or re.search(
+                      r"something went wrong|could not fetch|maximum retries|no languages data",
+                      source, re.IGNORECASE
+                  ):
+                      raise ValueError(f"Dados indisponíveis para {name}")
+                  opening = re.match(r"<svg\b[^>]*>", source)
+                  if opening is None:
+                      raise ValueError(f"SVG inesperado para {name}")
+                  tag = re.sub(r"\s(?:width|height|x|y)=(['\"]).*?\1", "", opening.group())
+                  body = re.sub(r"<rect\b[^>]*(?:data-testid=\"card-bg\"|fill=['\"]#201832['\"])[^>]*>(?:</rect>)?", "", source[opening.end():], flags=re.IGNORECASE)
+                  nested = tag[:-1] + ' x="12" y="8" width="296" height="184">' + body
+                  card = (
+                      '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">'
+                      '<rect x=".5" y=".5" width="319" height="199" rx="5" fill="#201832" stroke="#B48C4D"/>'
+                      + nested + '</svg>'
+                  )
+                  ElementTree.fromstring(card)
+                  (output / f"{name}.svg").write_text(card, encoding="utf-8")
+                  print(f"Cartão {name} atualizado.")
+              except (CalledProcessError, ElementTree.ParseError, ValueError) as error:
+                  cached = Path("previous-cards") / f"{name}.svg"
+                  if not cached.is_file():
+                      raise RuntimeError(f"Sem cartão anterior para {name}") from error
+                  card = cached.read_text(encoding="utf-8")
+                  root = ElementTree.fromstring(card)
+                  if (root.tag != "{http://www.w3.org/2000/svg}svg"
+                      or root.get("viewBox") != "0 0 320 200"):
+                      raise ValueError(f"Cartão anterior inválido: {name}") from error
+                  (output / f"{name}.svg").write_text(card, encoding="utf-8")
+                  detail = error.stderr.strip() if isinstance(error, CalledProcessError) else str(error)
+                  detail = detail.replace("\\r", " ").replace("\\n", " ")
+                  print(f"::warning::Fornecedor de {name} indisponível; mantendo último cartão válido. {detail}")
           PY
       - name: Publicar cartões
         uses: crazy-max/ghaction-github-pages@v4
